@@ -1,0 +1,250 @@
+/* 整體共用設定 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* ==================== 首頁 index.html ==================== */
+.home-wrapper {
+    width: 1024px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-stage {
+    position: relative;
+    width: 1024px;
+    height: 488px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.hero-bg {
+    display: block;
+    width: 1024px;
+    height: 576px;
+    margin-top: -60px;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* 左上方「臺灣國家公園」影像連結區域 */
+.logo-hotspot {
+    position: absolute;
+    left: 26px;
+    top: 28px;
+    width: 286px;
+    height: 102px;
+    z-index: 10;
+    display: block;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logo-hotspot:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+/* 四大國家公園直式卡片排列 */
+.parks-row {
+    position: absolute;
+    left: 364px;
+    top: 16px;
+    width: 636px;
+    height: 456px;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    z-index: 5;
+}
+
+.park-card {
+    position: relative;
+    display: block;
+    width: 148px;
+    height: 456px;
+    padding: 5px;
+    background-color: #ffffff;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.park-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 2px solid #ffffff;
+}
+
+.park-card-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.2s ease;
+}
+
+.park-title {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: "PMingLiU", "新細明體", "Microsoft JhengHei", "微軟正黑體", serif;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    color: #000000;
+    text-shadow:
+        0 0 6px #ffffff,
+        0 0 10px #ffffff,
+        1px 1px 3px #ffffff,
+        -1px -1px 3px #ffffff;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+    pointer-events: none;
+}
+
+/* 滑鼠移入各國家公園時置換成不同顏色外框，離開回復原狀 */
+.park-card:hover .park-card-inner img,
+.park-card.is-hover .park-card-inner img {
+    filter: brightness(0.76);
+}
+
+.park-card:hover .park-title,
+.park-card.is-hover .park-title {
+    color: #ffffff;
+    text-shadow:
+        0 0 6px rgba(0, 0, 0, 0.9),
+        1px 1px 3px rgba(0, 0, 0, 0.9),
+        -1px -1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.park-yms:hover,
+.park-yms.is-hover {
+    border-color: #28a728;
+    background-color: #28a728;
+}
+
+.park-sheipa:hover,
+.park-sheipa.is-hover {
+    border-color: #e6e65c;
+    background-color: #e6e65c;
+}
+
+.park-taroko:hover,
+.park-taroko.is-hover {
+    border-color: #c81414;
+    background-color: #c81414;
+}
+
+.park-yushan:hover,
+.park-yushan.is-hover {
+    border-color: #1982c4;
+    background-color: #1982c4;
+}
+
+/* 首頁頁尾 */
+.home-footer {
+    margin-top: 12px;
+    padding: 8px 0 20px;
+    font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+    color: #000000;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* ==================== 國家公園縮圖 index1.html ==================== */
+.gallery-container {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    text-align: center;
+}
+
+.page-heading {
+    font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: #6b3e2e;
+    margin: 0 0 28px;
+    text-align: center;
+}
+
+.thumb-circle {
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #2c6296;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.thumb-circle:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 12px rgba(44, 98, 150, 0.35);
+}
+
+/* ==================== 陽明山國家公園 yangmingshan.html ==================== */
+.yms-photo {
+    width: 210px;
+    height: 140px;
+    max-width: 100%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+/* ==================== 雪霸國家公園 sheipa.html ==================== */
+body.sheipa-page {
+    background-color: #FFFFCC;
+}
+
+.sheipa-container {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+}
+
+.sheipa-banner {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.sheipa-banner img {
+    width: 340px;
+    height: 280px;
+    display: inline-block;
+    border: 1px solid #d9d9a3;
+}
+
+.sheipa-content {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #000000;
+}
+
+.sheipa-content p {
+    margin: 0 0 16px;
+    text-indent: 2em;
+}
