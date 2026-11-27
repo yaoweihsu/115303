@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>吉他社近期活動公告</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-wrapper page-sub">
+    <!-- 首頁 標題區 -->
+    <header class="site-title" aria-label="國立科技高中校園社團介紹網">
+      <div class="site-title-line">
+        <span>國</span><span>立</span><span>科</span><span>技</span><span>高</span><span>中</span>
+      </div>
+      <div class="site-title-line">
+        <span>校</span><span>園</span><span>社</span><span>團</span><span>介</span><span>紹</span><span>網</span>
+      </div>
+    </header>
+
+    <!-- 跑馬燈區 -->
+    <div class="marquee-area">
+      <div class="marquee-text">歡迎光臨校園社團介紹網，參觀後請支持社團活動並熱烈參與</div>
+    </div>
+
+    <!-- 首頁 圖示區 -->
+    <div class="site-icons">
+      <img src="images/R0102.png" alt="首頁圖示 B" width="53" height="53">
+      <img src="images/R0103.png" alt="首頁圖示 C" width="53" height="53">
+    </div>
+
+    <!-- 首頁 主題區 -->
+    <section class="hero-area">
+      <img src="images/R0101.png" alt="科技高中校長" width="250" height="111">
+      <p class="hero-motto">參加社團不僅可以豐富自己的人生、寬闊自己的視野。</p>
+    </section>
+
+    <!-- 內容頁 次選單 -->
+    <nav class="sub-nav" aria-label="吉他社次選單">
+      <a class="tab-1" href="index.html">回社團介紹首頁</a>
+      <a class="tab-2" href="guitar_history.html">吉他社社史</a>
+      <a class="tab-3" href="guitar_learning.html">吉他社教學內容</a>
+    </nav>
+
+    <!-- 內容頁 標題區 -->
+    <div class="teal-label">吉他社近期活動公告</div>
+
+    <!-- 內容頁 顯示區 -->
+    <main class="content-area">
+      <div class="event-layout">
+        <div class="event-dates" role="tablist" aria-label="活動日期">
+          <button type="button" class="event-date-btn active" data-event="0101">1月1日</button>
+          <button type="button" class="event-date-btn" data-event="0916">9月16日</button>
+          <button type="button" class="event-date-btn" data-event="1031">10月31日</button>
+          <button type="button" class="event-date-btn" data-event="1225">12月25日</button>
+        </div>
+
+        <div class="event-details">
+          <div class="event-card active" data-event="0101">
+            日期：1月1日<br>
+            活動主題：全國吉他(高中組)演奏比賽<br>
+            地點：台北市社教館<br>
+            主辦單位：教育部<br>
+            比賽規則：<br>
+            1.由學校推舉優秀同學參予<br>
+            2.除推舉參加外，其餘有興趣參賽的同學，請自行報名參加<br>
+            3.參賽規則請參考比賽細則
+          </div>
+
+          <div class="event-card" data-event="1031">
+            日期：10月31日<br>
+            活動主題：校內吉他表演<br>
+            地點：學校大禮堂<br>
+            領隊：王小明社長<br>
+            表演內容：以吉他演奏演唱民歌，曲目如下<br>
+            1.海浬來的沙<br>
+            2.微風往事<br>
+            3.七月涼山<br>
+            4.明天會更好(大合唱)
+          </div>
+
+          <div class="event-card" data-event="0916">
+            日期：9月16日<br>
+            活動主題：社員大會<br>
+            地點：吉他社教室<br>
+            主持人：王小明<br>
+            活動內容：<br>
+            1.入社歡迎茶會<br>
+            2.指導老師致詞<br>
+            3.社長致詞<br>
+            4.社規介紹以及教學內容之簡介
+          </div>
+
+          <div class="event-card" data-event="1225">
+            日期：12月25日<br>
+            活動主題：校內吉他比賽<br>
+            地點：學校大禮堂<br>
+            主辦單位：教務處<br>
+            吉他比賽規則：<br>
+            1.凡我玉山高中之學生<br>
+            2.參賽內容可為民歌演唱以及任何純吉他演奏方式如：古典吉他、爵士吉他演奏<br>
+            3.參賽者必須自備樂器
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 日期顯示區 -->
+    <div class="date-area">
+      <div class="date-inner">
+        <div class="date-label">最近更新日期</div>
+        <div class="date-value">2026/11/27</div>
+      </div>
+    </div>
+
+    <!-- 頁尾區 -->
+    <footer class="page-footer">網頁設計及維護：XX○○○</footer>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.event-date-btn');
+      var cards = document.querySelectorAll('.event-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-event');
+          buttons.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          cards.forEach(function (c) {
+            c.classList.toggle('active', c.getAttribute('data-event') === target);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

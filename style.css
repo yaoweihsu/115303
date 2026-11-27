@@ -1,0 +1,393 @@
+@charset "utf-8";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ffffff;
+  font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+  color: #ffffff;
+}
+
+.page-wrapper {
+  width: 1024px;
+  height: 768px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-home {
+  background: url("images/0101.jpg") no-repeat center top / 1024px 768px;
+}
+
+.page-sub {
+  background: url("images/0106.jpg") no-repeat center top / 1024px 768px;
+}
+
+/* 首頁 標題區 */
+.site-title {
+  position: absolute;
+  left: 120px;
+  top: 86px;
+  width: 370px;
+  height: 111px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.site-title-line {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 53px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* 跑馬燈區 */
+.marquee-area {
+  position: absolute;
+  left: 120px;
+  top: 222px;
+  width: 370px;
+  height: 22px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-text {
+  display: inline-block;
+  font-size: 14px;
+  color: #dca7a7;
+  line-height: 22px;
+  padding-left: 100%;
+  animation: marquee-scroll 14s linear infinite;
+}
+
+.marquee-area:hover .marquee-text {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* 首頁 圖示區 */
+.site-icons {
+  position: absolute;
+  left: 532px;
+  top: 86px;
+  width: 53px;
+  height: 111px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.site-icons img {
+  width: 53px;
+  height: 53px;
+  display: block;
+}
+
+/* 首頁 主題區 */
+.hero-area {
+  position: absolute;
+  left: 627px;
+  top: 86px;
+  width: 250px;
+}
+
+.hero-area img {
+  width: 250px;
+  height: 111px;
+  display: block;
+}
+
+.hero-motto {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #ffffff;
+  text-align: right;
+  line-height: 1.45;
+}
+
+/* 左側青色標題條 (首頁選單區標題 & 內容頁標題區) */
+.teal-label {
+  position: absolute;
+  left: 120px;
+  top: 324px;
+  width: 25px;
+  height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 3px;
+}
+
+/* 首頁 選單區 (六大社團) */
+.club-menu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 768px;
+  pointer-events: none;
+}
+
+.club-item {
+  position: absolute;
+  width: 214px;
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.club-item a {
+  font-size: 33px;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+
+.club-item a:hover {
+  color: #00b3b7;
+}
+
+.club-col-1 { left: 146px; }
+.club-col-2 { left: 405px; }
+.club-col-3 { left: 663px; }
+.club-row-1 { top: 323px; }
+.club-row-2 { top: 480px; }
+
+/* 日期顯示區 */
+.date-area {
+  position: absolute;
+  left: 0;
+  top: 525px;
+  width: 120px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.date-inner {
+  display: inline-block;
+  text-align: left;
+}
+
+.date-label {
+  color: #ffffff;
+}
+
+.date-value {
+  color: #898989;
+  margin-top: 2px;
+}
+
+/* 頁尾區 */
+.page-footer {
+  position: absolute;
+  left: 0;
+  top: 741px;
+  width: 1024px;
+  height: 27px;
+  line-height: 27px;
+  text-align: center;
+  font-size: 16px;
+  color: #dca7a7;
+}
+
+/* 內容頁 次選單 */
+.sub-nav {
+  position: absolute;
+  left: 0;
+  top: 290px;
+  width: 1024px;
+  height: 34px;
+}
+
+.sub-nav a {
+  position: absolute;
+  top: 0;
+  width: 214px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  opacity: 0.5;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.sub-nav a:hover {
+  opacity: 0.9;
+}
+
+.sub-nav a.tab-1 { left: 146px; }
+.sub-nav a.tab-2 { left: 405px; }
+.sub-nav a.tab-3 { left: 663px; }
+
+/* 內容頁 顯示區 */
+.content-area {
+  position: absolute;
+  left: 145px;
+  top: 324px;
+  width: 879px;
+  height: 389px;
+  padding: 24px 48px 16px 54px;
+  overflow: hidden;
+}
+
+/* 吉他社社史 */
+.history-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.history-left {
+  width: 58%;
+  padding-right: 40px;
+}
+
+.history-right {
+  width: 40%;
+}
+
+.history-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #000000;
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.history-text {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.history-text p {
+  text-indent: 2em;
+  margin-bottom: 2px;
+}
+
+.history-profile {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: left;
+  line-height: 1.42;
+  margin-bottom: 14px;
+}
+
+/* 吉他社近期活動公告 */
+.event-layout {
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.event-dates {
+  width: 33%;
+  padding-top: 4px;
+  padding-right: 20px;
+}
+
+.event-date-btn {
+  display: block;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: underline;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 22px;
+  padding: 0;
+}
+
+.event-date-btn.active {
+  color: #0054a2;
+}
+
+.event-details {
+  width: 67%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+}
+
+.event-card {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: left;
+  line-height: 1.32;
+  padding: 4px 6px;
+  transition: background-color 0.15s ease;
+}
+
+.event-card.active {
+  background-color: #0054a2;
+}
+
+/* 吉他社教學內容 */
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 24px;
+  align-items: start;
+}
+
+.learning-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.learning-item {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: left;
+  padding: 3px 6px;
+  margin-bottom: 16px;
+  cursor: default;
+  transition: background-color 0.15s ease;
+}
+
+.learning-item:hover {
+  background-color: #0054a2;
+}
